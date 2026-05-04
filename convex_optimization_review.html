@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凸优化考前复习手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  });"></script>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --bg2: #f2ede4;
+    --ink: #1a1714;
+    --ink2: #4a433a;
+    --ink3: #7a6f64;
+    --accent: #b5451b;
+    --accent2: #1b5c8a;
+    --accent3: #2d7a4f;
+    --gold: #c9962a;
+    --box-bg: #fff9f0;
+    --box-border: #d4944a;
+    --blue-bg: #f0f5fb;
+    --blue-border: #4a7fb5;
+    --green-bg: #f0f8f3;
+    --green-border: #4a9e6b;
+    --rule: #d4c9b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', 'Crimson Pro', Georgia, serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 41px
+    );
+  }
+  .site-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    position: relative;
+  }
+  .site-header .sub {
+    margin-top: .6rem;
+    color: #b0a898;
+    font-size: .95rem;
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+  }
+  .header-rule {
+    width: 60px; height: 3px;
+    background: var(--accent);
+    margin: 1rem auto 0;
+    position: relative;
+  }
+
+  /* ── Nav ── */
+  .toc {
+    background: var(--bg2);
+    border-bottom: 2px solid var(--rule);
+    padding: 1.2rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: .85rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: .2rem .6rem;
+    border-radius: 3px;
+    transition: background .2s, color .2s;
+    white-space: nowrap;
+  }
+  .toc a:hover { background: var(--accent2); color: #fff; }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  /* ── Problem Section ── */
+  .problem {
+    margin-bottom: 3.5rem;
+  }
+  .problem-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: .8rem;
+    border-bottom: 3px solid var(--ink);
+  }
+  .problem-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--bg);
+    background: var(--accent);
+    padding: .15rem .7rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .problem-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── Sub-section ── */
+  .sub-section {
+    margin-bottom: 2rem;
+  }
+  .sub-label {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: #fde8de;
+    padding: .1rem .55rem;
+    border-radius: 2px;
+    margin-bottom: .6rem;
+    letter-spacing: .05em;
+  }
+  .sub-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-bottom: .8rem;
+  }
+
+  /* ── Key Box (orange) ── */
+  .key-box {
+    background: var(--box-bg);
+    border: 2px solid var(--box-border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin: .8rem 0;
+    position: relative;
+  }
+  .key-box::before {
+    content: '★ 必背';
+    position: absolute;
+    top: -1px; right: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    color: #fff;
+    background: var(--box-border);
+    padding: .05rem .45rem;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* ── Info Box (blue) ── */
+  .info-box {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue-border);
+    border-radius: 0 6px 6px 0;
+    padding: .9rem 1.1rem;
+    margin: .8rem 0;
+  }
+
+  /* ── Note Box (green) ── */
+  .note-box {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green-border);
+    border-radius: 0 6px 6px 0;
+    padding: .9rem 1.1rem;
+    margin: .8rem 0;
+    font-size: .95rem;
+    color: var(--ink2);
+  }
+  .note-box strong { color: var(--accent3); }
+
+  /* ── Warning ── */
+  .warn {
+    background: #fff8e1;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: .8rem 1rem;
+    margin: .8rem 0;
+    font-size: .92rem;
+    color: #6b4f00;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: .93rem;
+  }
+  th {
+    background: var(--ink);
+    color: var(--bg);
+    padding: .55rem .8rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    letter-spacing: .04em;
+  }
+  td {
+    padding: .5rem .8rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--bg2); }
+
+  /* ── Flowchart ── */
+  .flowchart {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    background: #1a1714;
+    color: #c8bfb0;
+    padding: 1.2rem 1.5rem;
+    border-radius: 6px;
+    margin: .8rem 0;
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* ── Step list ── */
+  .steps { counter-reset: step; padding: 0; }
+  .steps li {
+    list-style: none;
+    counter-increment: step;
+    display: flex;
+    gap: .8rem;
+    margin-bottom: .8rem;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 1.6rem; height: 1.6rem;
+    background: var(--accent2);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    font-weight: 600;
+    margin-top: .15rem;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--rule);
+    margin: 1.5rem 0;
+  }
+
+  p { margin-bottom: .7rem; }
+
+  .katex-display { margin: .8rem 0 !important; overflow-x: auto; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    padding: .05rem .4rem;
+    border-radius: 3px;
+    margin-right: .3rem;
+    font-weight: 600;
+  }
+  .tag-red { background: #fde8de; color: var(--accent); }
+  .tag-blue { background: var(--blue-bg); color: var(--accent2); }
+  .tag-green { background: var(--green-bg); color: var(--accent3); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--ink3);
+    font-size: .85rem;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 640px) {
+    .site-header h1 { font-size: 1.5rem; }
+    .problem-title { font-size: 1.1rem; }
+    .flowchart { font-size: .72rem; }
+    table { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>凸优化 · 考前复习手册</h1>
+  <p class="sub">Convex Optimization — Problems 1–6</p>
+  <div class="header-rule"></div>
+</header>
+
+<nav class="toc">
+  <a href="#p1">P1 函数凸性</a>
+  <a href="#p2">P2 共轭函数</a>
+  <a href="#p3">P3 拉格朗日对偶</a>
+  <a href="#p4">P4 梯度下降</a>
+  <a href="#p5">P5 强凸不等式</a>
+  <a href="#p6">P6 牛顿法</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════ P1 ═══ -->
+<section class="problem" id="p1">
+  <div class="problem-header">
+    <span class="problem-num">P1</span>
+    <h2 class="problem-title">函数凸性判断</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">方法一</span>
+    <h3>Hessian 矩阵法</h3>
+    <div class="key-box">
+      <p><strong>二元函数 Sylvester 准则（充要条件）：</strong></p>
+      $$H = \begin{pmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{pmatrix}, \quad H \succeq 0 \iff H_{11} \ge 0 \text{ 且 } \det(H) \ge 0$$
+      <p style="margin-top:.5rem">一般 $n$ 阶矩阵：所有顺序主子式 $\ge 0$（严格凸则 $> 0$）。</p>
+    </div>
+    <div class="warn">⚠️ Sylvester 充要条件仅对 $2\times2$ 直接适用，高维须检验所有顺序主子式。</div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">方法二</span>
+    <h3>常见凸函数（背会直接用）</h3>
+    <table>
+      <tr><th>函数</th><th>定义域</th><th>凸/凹</th></tr>
+      <tr><td>$e^{ax}$（任意 $a$）</td><td>$\mathbb{R}$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>$x^p$，$p\ge1$ 或 $p\le0$</td><td>$\mathbb{R}_{++}$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>$-\log x$，$x\log x$</td><td>$\mathbb{R}_{++}$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>任意范数 $\|\cdot\|$</td><td>$\mathbb{R}^n$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>$x^2/y$（quadratic-over-linear）</td><td>$y>0$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>$\log\sum_i e^{x_i}$（log-sum-exp）</td><td>$\mathbb{R}^n$</td><td><span class="tag tag-red">凸</span></td></tr>
+      <tr><td>$\log x$，$x^p$（$0<p<1$），$\sqrt{x_1x_2}$</td><td>$\mathbb{R}_{++}$</td><td><span class="tag tag-blue">凹</span></td></tr>
+    </table>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">方法三</span>
+    <h3>保凸运算规则</h3>
+    <div class="key-box">
+      <ol class="steps">
+        <li><strong>非负线性组合：</strong>$w_1 f_1 + w_2 f_2$，$w_i \ge 0$，$f_i$ 凸 $\Rightarrow$ 结果凸</li>
+        <li><strong>仿射复合：</strong>$f(Ax+b)$，$f$ 凸 $\Rightarrow$ 结果凸</li>
+        <li><strong>逐点上确界：</strong>$\sup_\alpha f_\alpha(x)$，每个 $f_\alpha$ 凸 $\Rightarrow$ 结果凸</li>
+        <li><strong>单调凸函数复合：</strong>$h \circ g$ 凸的条件见下表</li>
+        <li><strong>透视函数：</strong>$g(x,t)=tf(x/t)$，$f$ 凸 $\Rightarrow$ $g$ 凸</li>
+      </ol>
+    </div>
+    <table>
+      <tr><th>$h$</th><th>$g$</th><th>结论</th></tr>
+      <tr><td>凸且单调不减</td><td>凸</td><td>$h\circ g$ 凸</td></tr>
+      <tr><td>凸且单调不增</td><td>凹</td><td>$h\circ g$ 凸</td></tr>
+      <tr><td>凹且单调不减</td><td>凹</td><td>$h\circ g$ 凹</td></tr>
+    </table>
+  </div>
+
+  <div class="note-box">
+    <strong>解题优先级口诀：</strong>认识常见凸函数 → 记住保凸规则 → 最后才动 Hessian
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">本题结论</span>
+    <table>
+      <tr><th>函数</th><th>结论</th><th>方法</th></tr>
+      <tr><td>$\sqrt{x_1x_2}$，$x\in\mathbb{R}^2_{++}$</td><td>❌ 凹函数</td><td>$H\preceq0$</td></tr>
+      <tr><td>$\frac{1}{x_1x_2}$，$x\in\mathbb{R}^2_{++}$</td><td>✅ 严格凸</td><td>$H\succ0$</td></tr>
+      <tr><td>$\frac{x}{y}$，$x,y\in\mathbb{R}_+$</td><td>❌ 不定</td><td>$\det(H)<0$</td></tr>
+      <tr><td>$\frac{x^2}{y}$，$x,y\in\mathbb{R}_+$</td><td>✅ 凸</td><td>$H=\frac{2}{y^3}vv^T\succeq0$</td></tr>
+      <tr><td>$\|Ax-b\|$</td><td>✅ 凸</td><td>范数 + 仿射复合</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ P2 ═══ -->
+<section class="problem" id="p2">
+  <div class="problem-header">
+    <span class="problem-num">P2</span>
+    <h2 class="problem-title">共轭函数 $f^*(y)$</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">定义</span>
+    <div class="key-box">
+      $$f^*(y) = \sup_{x \in \text{dom}(f)} \left( y^T x - f(x) \right)$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">解题框架</span>
+    <div class="flowchart">写出 g(x) = yᵀx - f(x)
+        │
+        ├─── 定义域有边界（x > 0, x ∈ [a,b] 等）
+        │         │
+        │    令 g'(x)=0，解出驻点 x*(y)
+        │         │
+        │    ┌────┴────┐
+        │  可行       不可行
+        │  代入g(x*)   g在定义域上单调
+        │             上确界在边界极限处取得
+        │    └────┬────┘
+        │    按 y 的范围写分段结论
+        │
+        └─── 定义域无限制（x ∈ ℝⁿ）
+                  │
+             令 ∇g=0，解 x*(y)
+             验证 Hessian < 0（确认是最大值）
+             直接代入得 f*(y)</div>
+    <div class="warn">⚠️ 定义域有边界时<strong>必须按 $y$ 的范围分类讨论</strong>，这是最常见失分点。</div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">技巧</span>
+    <h3>分离变量 + Fenchel 验证</h3>
+    <div class="info-box">
+      <p><strong>分离变量：</strong>若 $f(x) = f_1(x_1)+f_2(x_2)$，则 $f^*(y)=f_1^*(y_1)+f_2^*(y_2)$，各自独立求共轭再相加。</p>
+      <p style="margin-top:.5rem"><strong>Fenchel 验证：</strong>$f^*(y) = yx^* - f(x^*)$，其中 $f'(x^*) = y$，可用于最终检验结果。</p>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">本题结论</span>
+    <div class="key-box">
+      <p><strong>(a)</strong> $f(x)=x_1^2+x_2^2$，$x\in\mathbb{R}^2_{++}$：</p>
+      $$f^*(y) = \frac{[\max(y_1,0)]^2}{4} + \frac{[\max(y_2,0)]^2}{4}$$
+      <p style="margin-top:.8rem"><strong>(b)</strong> $f(x)=|x|^3/3$，$x\in\mathbb{R}$：</p>
+      $$f^*(y) = \frac{2}{3}|y|^{3/2}$$
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ P3 ═══ -->
+<section class="problem" id="p3">
+  <div class="problem-header">
+    <span class="problem-num">P3</span>
+    <h2 class="problem-title">拉格朗日对偶问题</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 0 — 极其关键</span>
+    <h3>标准化预处理</h3>
+    <div class="key-box">
+      <table>
+        <tr><th>检查项</th><th>标准形式</th><th>处理</th></tr>
+        <tr><td>目标函数</td><td>$\min f_0(x)$</td><td>$\max f \Rightarrow \min(-f)$</td></tr>
+        <tr><td>不等式约束</td><td>$f_i(x) \le 0$</td><td>$g\ge0 \Rightarrow -g\le0$</td></tr>
+        <tr><td>等式约束</td><td>$h_j(x) = 0$</td><td>$Ax=b \Rightarrow Ax-b=0$</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 1</span>
+    <h3>Lagrangian</h3>
+    <div class="key-box">
+      $$L(x,\lambda,\nu) = f_0(x) + \sum_{i=1}^m \lambda_i f_i(x) + \sum_{j=1}^p \nu_j h_j(x)$$
+      <p style="margin-top:.5rem">$\lambda_i \ge 0$（不等式乘子，<strong>必须非负</strong>）；$\nu_j \in \mathbb{R}$（等式乘子，无符号限制）</p>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 2</span>
+    <h3>对偶函数 $g(\lambda,\nu) = \inf_x L$</h3>
+    <div class="info-box">
+      <p><strong>情况A（可导有极小值）：</strong>令 $\nabla_x L=0$，解驻点 $x^*$，验证 $\nabla^2_x L \succeq 0$，代入得 $g$。</p>
+      <p style="margin-top:.5rem"><strong>情况B（含线性项）：</strong>线性系数必须 $=0$，否则 $\inf=-\infty$。强制令系数为零，产生<strong>隐藏对偶域约束</strong>。</p>
+    </div>
+    <div class="note-box"><strong>关键性质：</strong>$g(\lambda,\nu)$ 永远是凹函数（仿射函数族的逐点下确界），弱对偶永远成立：$d^* \le p^*$。</div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 3</span>
+    <h3>对偶问题</h3>
+    <div class="key-box">
+      $$\max_{\lambda,\nu}\; g(\lambda,\nu) \quad \text{s.t.} \quad \lambda_i \ge 0,\; \text{（+ 隐藏约束）}$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 4</span>
+    <h3>强对偶性 — Slater 条件</h3>
+    <div class="key-box">
+      <p><strong>前提：</strong>原问题是凸优化（$f_0,f_i$ 凸，等式约束仿射）</p>
+      <p style="margin-top:.5rem"><strong>Slater 条件：</strong>存在严格可行点 $\tilde{x}$，使得</p>
+      $$f_i(\tilde{x}) < 0 \;\forall i \qquad h_j(\tilde{x}) = 0 \;\forall j$$
+      <p style="margin-top:.5rem">✅ Slater 条件成立 $\Rightarrow$ 强对偶 $d^* = p^*$</p>
+      <p>特例：所有约束均为仿射时，原问题可行即满足 Slater 条件。</p>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">Step 5</span>
+    <h3>KKT 条件（强对偶成立时的充要条件）</h3>
+    <div class="key-box">
+      <ol class="steps">
+        <li><strong>稳定性：</strong>$\nabla_x L(x^*,\lambda^*,\nu^*)=0$</li>
+        <li><strong>原始可行性：</strong>$f_i(x^*)\le0$，$h_j(x^*)=0$</li>
+        <li><strong>对偶可行性：</strong>$\lambda_i^* \ge 0$</li>
+        <li><strong>互补松弛：</strong>$\lambda_i^* \cdot f_i(x^*)=0$（最易遗漏！）</li>
+      </ol>
+    </div>
+    <div class="note-box">
+      <strong>互补松弛含义：</strong>$\lambda_i^*>0 \Rightarrow f_i(x^*)=0$（约束紧绷）；$f_i(x^*)<0 \Rightarrow \lambda_i^*=0$（约束松弛）
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ P4 ═══ -->
+<section class="problem" id="p4">
+  <div class="problem-header">
+    <span class="problem-num">P4</span>
+    <h2 class="problem-title">梯度下降 · 线搜索 · 最速下降 · 自协调</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(a)</span>
+    <h3>梯度下降算法</h3>
+    <div class="key-box">
+      $$x^{(k+1)} = x^{(k)} + t^{(k)}\Delta x, \quad \Delta x = -\nabla f(x^{(k)})$$
+    </div>
+    <div class="flowchart">Given: x⁽⁰⁾，容差 ε > 0
+Repeat:
+    1. 计算下降方向：Δx = -∇f(x⁽ᵏ⁾)
+    2. 线搜索确定步长 t
+    3. 更新：x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾ + t·Δx
+Until ‖∇f(x)‖₂ ≤ ε</div>
+    <div class="key-box">$$\boxed{\text{停止准则：}\|\nabla f(x)\|_2 \le \epsilon}$$</div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(b)</span>
+    <h3>线搜索</h3>
+    <table>
+      <tr><th></th><th>精确线搜索</th><th>回溯线搜索</th></tr>
+      <tr><td>公式</td><td>$t=\arg\min_{s>0}f(x+s\Delta x)$</td><td>Armijo 条件</td></tr>
+      <tr><td>最优条件</td><td>$\nabla f(x+t\Delta x)^T\Delta x=0$（梯度⊥方向）</td><td>—</td></tr>
+      <tr><td>代价</td><td>高</td><td>低 ✅</td></tr>
+    </table>
+    <div class="key-box">
+      <p><strong>Armijo 条件（必背）：</strong></p>
+      $$f(x+t\Delta x) \le f(x) + \alpha t \nabla f(x)^T\Delta x$$
+      $$\alpha \in (0, 0.5), \quad \beta \in (0,1)$$
+      <p style="margin-top:.5rem">不满足则令 $t \leftarrow \beta t$ 并重试。</p>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(c)</span>
+    <h3>最速下降方向</h3>
+    <div class="key-box">
+      <p><strong>对偶范数：</strong>$\|y\|_* = \sup_{\|v\|\le1} y^T v$</p>
+      <p style="margin-top:.5rem"><strong>归一化方向：</strong></p>
+      $$\Delta x_{\text{nsd}} = \arg\min_v\{\nabla f(x)^T v \mid \|v\| \le 1\}$$
+      <p><strong>非归一化方向：</strong></p>
+      $$\Delta x_{\text{sd}} = \|\nabla f(x)\|_* \cdot \Delta x_{\text{nsd}}$$
+      <p><strong>重要性质（常考）：</strong></p>
+      $$\nabla f(x)^T \Delta x_{\text{sd}} = -\|\nabla f(x)\|_*^2$$
+    </div>
+    <div class="note-box">欧氏范数下：$\Delta x_{\text{nsd}} = -\nabla f/\|\nabla f\|_2$，$\Delta x_{\text{sd}} = -\nabla f$</div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(d)</span>
+    <h3>自协调函数</h3>
+    <div class="key-box">
+      <p><strong>一维判定公式（三个要素缺一不可）：</strong></p>
+      $$|f'''(z)| \le 2\left(f''(z)\right)^{3/2}$$
+    </div>
+    <div class="key-box">
+      <p><strong>保自协调运算：</strong></p>
+      <p>① 正线性组合：$\alpha,\beta\ge1$，$f_1,f_2$ 自协调 $\Rightarrow$ $\alpha f_1+\beta f_2$ 自协调</p>
+      <p>② 仿射变换：$f(x)$ 自协调 $\Rightarrow$ $f(Ax+b)$ 自协调</p>
+    </div>
+    <div class="info-box">
+      <p><strong>降维打击法（多维自协调证明标准三步）：</strong></p>
+      <ol class="steps">
+        <li>分离变量：$g(x)=f(x_1)+f(x_2)+\cdots$</li>
+        <li>硬算一维：计算 $f',f'',f'''$，验证 $|f'''|\le2(f'')^{3/2}$</li>
+        <li>引用加法封闭定理：系数均为 $1\ge1$，故原函数自协调</li>
+      </ol>
+    </div>
+    <div class="note-box">
+      <p>$g(x)=-\ln(x)$：$g'=-1/x$，$g''=1/x^2$，$g'''=-2/x^3$</p>
+      $$|g'''| = \frac{2}{x^3} = 2\left(\frac{1}{x^2}\right)^{3/2} = 2(g'')^{3/2} \quad \checkmark \text{（等号成立）}$$
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ P5 ═══ -->
+<section class="problem" id="p5">
+  <div class="problem-header">
+    <span class="problem-num">P5</span>
+    <h2 class="problem-title">强凸函数次优性上界</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">目标</span>
+    <div class="key-box">
+      <p><strong>证明：</strong>设 $f$ 在 $S=\{x\mid f(x)\le f(x^{(0)})\}$ 上满足 $\nabla^2 f(x)\succeq mI$，则</p>
+      $$f(x) - p^* \le \frac{1}{2m}\|\nabla f(x)\|_2^2 \quad \forall x\in S$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">三步证明</span>
+    <ol class="steps">
+      <li>
+        <div>
+          <strong>泰勒展开 + 强凸放缩</strong>
+          <div class="key-box" style="margin-top:.5rem">
+            $$f(y) \ge f(x) + \nabla f(x)^T(y-x) + \frac{m}{2}\|y-x\|_2^2$$
+          </div>
+          <p style="font-size:.9rem;color:var(--ink2)">由拉格朗日余项 + $\nabla^2f(\xi)\succeq mI$ 放缩得到。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>对右端关于 $y$ 求极小（换元：$u=y-x$，$h=\nabla f(x)$）</strong>
+          <p>令 $\nabla_u(h^Tu + \frac{m}{2}\|u\|^2)=0$ $\Rightarrow$ $u^*=-h/m$，代入得：</p>
+          <div class="key-box" style="margin-top:.5rem">
+            $$\min_y\left[f(x)+\nabla f(x)^T(y-x)+\frac{m}{2}\|y-x\|^2\right] = f(x) - \frac{1}{2m}\|\nabla f(x)\|_2^2$$
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>与 $p^*$ 联系，移项得证</strong>
+          $$p^* = \inf_{y\in S}f(y) \ge f(x)-\frac{1}{2m}\|\nabla f(x)\|_2^2$$
+          $$\Rightarrow \quad f(x)-p^* \le \frac{1}{2m}\|\nabla f(x)\|_2^2 \qquad \blacksquare$$
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="note-box">
+    <strong>物理意义：</strong>梯度范数的平方控制距最优值的差距——这正是梯度下降停止准则 $\|\nabla f\|_2\le\epsilon$ 的理论依据。
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ P6 ═══ -->
+<section class="problem" id="p6">
+  <div class="problem-header">
+    <span class="problem-num">P6</span>
+    <h2 class="problem-title">牛顿法</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">前提</span>
+    <div class="key-box">
+      $$f \text{ 二次可微且严格凸：} \nabla^2 f(x) \succ 0$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(a)</span>
+    <h3>牛顿下降方向</h3>
+    <div class="key-box">
+      $$\Delta x_{\text{nt}} = -[\nabla^2 f(x)]^{-1}\nabla f(x)$$
+    </div>
+    <div class="note-box">
+      验证是下降方向：$\nabla f(x)^T\Delta x_{\text{nt}} = -\nabla f^T H^{-1}\nabla f < 0$（$H^{-1}\succ0$）✅
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(b)</span>
+    <h3>牛顿减量 $\lambda(x)$</h3>
+    <div class="key-box">
+      <p><strong>标准定义：</strong></p>
+      $$\lambda(x) = \left(\nabla f(x)^T[\nabla^2 f(x)]^{-1}\nabla f(x)\right)^{1/2}$$
+      <p style="margin-top:.8rem"><strong>三种等价形式（全部背会）：</strong></p>
+      $$\lambda^2(x) = \nabla f^T H^{-1}\nabla f = \Delta x_{\text{nt}}^T H\,\Delta x_{\text{nt}} = -\nabla f^T\Delta x_{\text{nt}}$$
+    </div>
+    <div class="key-box">
+      $$\text{停止准则：}\frac{1}{2}\lambda^2(x) \le \epsilon$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(c)</span>
+    <h3>二阶近似的极小值点与极小值</h3>
+    <div class="info-box">
+      <p><strong>二阶泰勒展开：</strong></p>
+      $$g(y) = f(x) + \nabla f(x)^T y + \frac{1}{2}y^T\nabla^2 f(x)\,y$$
+      <p style="margin-top:.5rem"><strong>极小值点：</strong>令 $\nabla_y g = \nabla f + Hy = 0$</p>
+      $$y^* = -H^{-1}\nabla f = \Delta x_{\text{nt}}$$
+    </div>
+    <div class="key-box">
+      <p>代入 $\lambda^2$ 等价形式（$\nabla f^T\Delta=-\lambda^2$，$\Delta^TH\Delta=\lambda^2$）：</p>
+      $$\inf_y g(y) = f(x) + (-\lambda^2) + \frac{1}{2}\lambda^2 = f(x) - \frac{1}{2}\lambda^2(x)$$
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">(d)</span>
+    <h3>证明 $f(x) - \inf_y g(y) = \frac{1}{2}\lambda^2(x)$</h3>
+    <div class="info-box">
+      <p>由 (c) 直接得 $\inf_y g(y) = f(x) - \frac{1}{2}\lambda^2(x)$，移项：</p>
+      $$f(x) - \inf_y g(y) = \frac{1}{2}\lambda^2(x) \qquad \blacksquare$$
+    </div>
+    <div class="note-box">
+      <strong>物理意义：</strong>$\frac{1}{2}\lambda^2(x)$ = 当前函数值与二次近似谷底的"落差"，也是牛顿法每步下降量的估计。
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label">速查</span>
+    <table>
+      <tr><th>概念</th><th>公式</th><th>易错点</th></tr>
+      <tr><td>牛顿方向</td><td>$-H^{-1}\nabla f$</td><td>忘负号</td></tr>
+      <tr><td>牛顿减量</td><td>$(\nabla f^T H^{-1}\nabla f)^{1/2}$</td><td>忘开根号</td></tr>
+      <tr><td>$\lambda^2$ 形式1</td><td>$\Delta^T H\Delta$</td><td>中间夹 $H$</td></tr>
+      <tr><td>$\lambda^2$ 形式2</td><td>$-\nabla f^T\Delta$</td><td>负号</td></tr>
+      <tr><td>二阶近似极小值</td><td>$f(x)-\frac{1}{2}\lambda^2$</td><td>系数 $\frac{1}{2}$</td></tr>
+      <tr><td>停止准则</td><td>$\frac{1}{2}\lambda^2\le\epsilon$</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  凸优化考前复习手册 · Problems 1–6 · 祝考试顺利 🎯
+</footer>
+
+</body>
+</html>
